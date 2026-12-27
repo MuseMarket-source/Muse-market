@@ -1,261 +1,46 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-
-<title>MUSE MARKET</title>
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="theme-color" content="#f7f3ed">
+<meta name="description" content="MUSE MARKET — affordable everyday finds, thoughtfully picked.">
+<title>MUSE MARKET — Good finds. Good feeling.</title>
 <style>
-
-body {
-
-  margin: 0;
-
-  background: #faf8f4;
-
-  color: #332923;
-
-  font-family: Arial, sans-serif;
-
-}
-
-header {
-
-  padding: 25px;
-
-  text-align: center;
-
-  background: #e9dfd2;
-
-}
-
-h1 {
-
-  font-family: Georgia, serif;
-
-  letter-spacing: 5px;
-
-}
-
-nav {
-
-  padding: 18px;
-
-  text-align: center;
-
-}
-
-nav a {
-
-  margin: 12px;
-
-  color: #332923;
-
-  text-decoration: none;
-
-}
-
-.hero {
-
-  padding: 90px 20px;
-
-  text-align: center;
-
-  background: #d8c6b5;
-
-}
-
-.hero h2 {
-
-  font: 48px Georgia;
-
-}
-
-button {
-
-  padding: 12px 20px;
-
-  background: #332923;
-
-  color: white;
-
-  border: none;
-
-  cursor: pointer;
-
-}
-
-.products {
-
-  display: grid;
-
-  grid-template-columns: repeat(2,1fr);
-
-  gap: 20px;
-
-  padding: 25px;
-
-}
-
-.product {
-
-  background: #eee7de;
-
-  padding: 25px;
-
-  text-align: center;
-
-}
-
-.product img {
-
-  width: 100%;
-
-}
-
-footer {
-
-  background: #332923;
-
-  color: white;
-
-  padding: 35px;
-
-  text-align: center;
-
-}
-
+:root{--cream:#f7f3ed;--paper:#fffdfa;--ink:#332923;--muted:#83766b;--taupe:#b9a38e;--line:#e8dfd5;--accent:#6f5948}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}.announcement{background:var(--ink);color:#fff;text-align:center;padding:10px 14px;font-size:11px;letter-spacing:1.5px}.header{background:var(--paper);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.header-inner{max-width:1200px;margin:auto;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:4px;font-weight:600}.nav{display:flex;align-items:center;gap:30px;font-size:11px;letter-spacing:1.5px}.nav a:hover{color:var(--taupe)}.bag-button{border:1px solid var(--ink);background:transparent;padding:11px 16px;cursor:pointer;font-size:11px;letter-spacing:1px}.bag-count{display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:50%;width:19px;height:19px;margin-left:6px;font-size:10px}.hero{background:var(--cream);padding:76px 6% 70px;text-align:center}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}.hero h1{font:normal clamp(42px,7vw,76px)/1.08 Georgia,serif;letter-spacing:-2px;margin:20px auto 16px;max-width:760px}.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:440px;margin:0 auto 27px}.primary{display:inline-block;background:var(--ink);color:white;border:1px solid var(--ink);padding:15px 25px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}.primary:hover{background:var(--accent)}.intro{max-width:1200px;margin:auto;padding:68px 5% 24px;display:flex;justify-content:space-between;align-items:end;gap:20px}.intro h2{font:normal 36px Georgia,serif;margin:10px 0 0}.intro p{color:var(--muted);font-size:12px}.products{max-width:1200px;margin:auto;padding:18px 5% 78px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.product-image{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream);display:block}.product-info{padding:15px 1px}.product-type{font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.product-info h3{font:normal 18px Georgia,serif;margin:8px 0}.description{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.price{font-size:13px}.add{border:0;border-bottom:1px solid var(--ink);background:none;padding:5px 0;color:var(--ink);font-size:10px;letter-spacing:1px;cursor:pointer}.add:hover{color:var(--taupe)}.story{background:var(--cream);padding:65px 8%;text-align:center}.story h2{font:normal 34px Georgia,serif;margin:12px 0}.story p{max-width:520px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.9}.footer{padding:35px 5%;text-align:center;background:var(--ink);color:white}.footer .brand{font-size:20px}.footer p{font-size:10px;letter-spacing:1px;color:#d5c9bd;margin:12px 0 0}.overlay{position:fixed;inset:0;background:#20181280;z-index:20;opacity:0;pointer-events:none;transition:.25s}.overlay.open{opacity:1;pointer-events:auto}.cart-panel{position:fixed;z-index:21;right:0;top:0;height:100%;width:min(420px,100%);background:var(--paper);padding:25px;transform:translateX(105%);transition:.28s;display:flex;flex-direction:column}.cart-panel.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h2{font:normal 26px Georgia,serif;margin:0}.close{border:0;background:none;font-size:25px;cursor:pointer}.cart-items{overflow:auto;flex:1;padding:12px 0}.cart-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-item strong{font:normal 16px Georgia,serif}.cart-item small{display:block;color:var(--muted);margin-top:6px}.quantity{display:flex;align-items:center;gap:10px;margin-top:10px}.quantity button{background:none;border:1px solid var(--line);width:25px;height:25px;cursor:pointer}.remove{border:0;background:none;color:var(--muted);font-size:10px;text-decoration:underline;cursor:pointer;margin-left:7px}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;font-size:14px;margin-bottom:15px}.checkout-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:45px 10px}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.nav{gap:14px}.hero{padding:62px 6%}.intro{padding-top:48px}.intro h2{font-size:30px}}
+@media(max-width:480px){.header-inner{padding:15px 4%;flex-wrap:wrap}.brand{font-size:21px}.nav{order:3;width:100%;justify-content:center;padding-top:5px}.bag-button{padding:9px 11px}.products{padding-left:4%;padding-right:4%;gap:12px}.product-info h3{font-size:16px}.description{font-size:10px}.hero h1{letter-spacing:-1px}.intro{padding-left:4%;padding-right:4%}}
 </style>
-
 </head>
-
 <body>
-
-<header>
-
-<h1>MUSE MARKET</h1>
-
-<p>EVERYDAY FINDS</p>
-
-</header>
-
-<nav>
-
-<a href="#">HOME</a>
-
-<a href="#shop">SHOP</a>
-
-<a href="#about">ABOUT</a>
-
-</nav>
-
-<section class="hero">
-
-<h2>Good finds.<br>Good feeling.</h2>
-
-<p>Discover your next everyday favorite.</p>
-
-<a href="#shop"><button>SHOP NOW</button></a>
-
-</section>
-
-<section id="shop">
-
-<h2 style="text-align:center">THE COLLECTION</h2>
-
+<div class="announcement">A LITTLE SOMETHING FOR EVERYDAY LIFE · WELCOME TO MUSE MARKET</div>
+<header class="header"><div class="header-inner">
+<a class="brand" href="#">MUSE MARKET</a>
+<nav class="nav"><a href="#">HOME</a><a href="#shop">SHOP</a><a href="#about">OUR STORY</a></nav>
+<button class="bag-button" onclick="openCart()">YOUR BAG <span class="bag-count" id="bagCount">0</span></button>
+</div></header>
+<main>
+<section class="hero"><div class="eyebrow">THE EVERYDAY EDIT</div><h1>Good finds.<br>Good feeling.</h1><p>Little upgrades, lovely details, and everyday favorites — all in one place.</p><a class="primary" href="#shop">SHOP THE COLLECTION</a></section>
+<section id="shop"><div class="intro"><div><div class="eyebrow">CURATED FOR YOUR EVERYDAY</div><h2>The collection</h2></div><p>Simple finds. Feel-good prices.</p></div>
 <div class="products">
-
-<div class="product">
-
-<h3>Everyday Tote</h3>
-
-<p>$18.00</p>
-
-<button onclick="add('Everyday Tote',18)">ADD TO BAG</button>
-
-</div>
-
-<div class="product">
-
-<h3>Cloud Lamp</h3>
-
-<p>$29.00</p>
-
-<button onclick="add('Cloud Lamp',29)">ADD TO BAG</button>
-
-</div>
-
-<div class="product">
-
-<h3>Travel Cup</h3>
-
-<p>$21.00</p>
-
-<button onclick="add('Travel Cup',21)">ADD TO BAG</button>
-
-</div>
-
-<div class="product">
-
-<h3>Trinket Tray</h3>
-
-<p>$12.00</p>
-
-<button onclick="add('Trinket Tray',12)">ADD TO BAG</button>
-
-</div>
-
-</div>
-
-</section>
-
-<section style="text-align:center;padding:30px">
-
-<h2>YOUR BAG</h2>
-
-<div id="cart">Your bag is empty.</div>
-
-</section>
-
-<section id="about" style="text-align:center;padding:40px">
-
-<h2>ABOUT MUSE MARKET</h2>
-
-<p>Affordable everyday shopping. Discover something new.</p>
-
-</section>
-
-<footer>
-
-<h2>MUSE MARKET</h2>
-
-<p>Thank you for shopping with us.</p>
-
-</footer>
-
+<article><img class="product-image" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85" alt="Neutral everyday handbag"><div class="product-info"><div class="product-type">Everyday accessories</div><h3>Everyday Tote</h3><div class="description">A grab-and-go carryall for the little things and the long days.</div><div class="price-row"><span class="price">$18.00</span><button class="add" onclick="addToCart('Everyday Tote',18)">ADD TO BAG +</button></div></div></article>
+<article><img class="product-image" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=85" alt="Warm modern table lamp"><div class="product-info"><div class="product-type">Home favorites</div><h3>Cloud Lamp</h3><div class="description">A cozy touch to make your favorite corner feel like yours.</div><div class="price-row"><span class="price">$29.00</span><button class="add" onclick="addToCart('Cloud Lamp',29)">ADD TO BAG +</button></div></div></article>
+<article><img class="product-image" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=85" alt="Reusable water bottle"><div class="product-info"><div class="product-type">On the go</div><h3>Travel Cup</h3><div class="description">A practical everyday companion for busy days and slow mornings.</div><div class="price-row"><span class="price">$21.00</span><button class="add" onclick="addToCart('Travel Cup',21)">ADD TO BAG +</button></div></div></article>
+<article><img class="product-image" src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=85" alt="Minimal home decor detail"><div class="product-info"><div class="product-type">Little details</div><h3>Trinket Tray</h3><div class="description">A sweet spot for rings, keys, and the small things you love.</div><div class="price-row"><span class="price">$12.00</span><button class="add" onclick="addToCart('Trinket Tray',12)">ADD TO BAG +</button></div></div></article>
+</div></section>
+<section class="story" id="about"><div class="eyebrow">A NOTE FROM MUSE</div><h2>Everyday, made a little better.</h2><p>MUSE MARKET is all about discovering useful, lovely, and affordable finds for everyday life. We're just getting started, and we're glad you're here.</p></section>
+</main>
+<footer class="footer"><div class="brand">MUSE MARKET</div><p>GOOD FINDS. GOOD FEELING. · THANK YOU FOR STOPPING BY.</p></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping bag"><div class="cart-head"><h2>Your bag</h2><button class="close" onclick="closeCart()" aria-label="Close bag">×</button></div><div class="cart-items" id="cartItems"><div class="empty">Your bag is waiting for something lovely.</div></div><div class="cart-bottom"><div class="total"><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div><button class="primary" style="width:100%" onclick="checkoutNotice()">CONTINUE TO CHECKOUT</button><div class="checkout-note">This is a preview storefront. Checkout and payments are not connected yet, and listed products/prices are sample listings.</div></div></aside>
 <script>
-
 let cart=[];
-
-function add(name,price){
-
-cart.push({name,price});
-
-document.getElementById("cart").innerHTML=
-
-cart.map(x=>x.name+" — $"+x.price.toFixed(2)).join("<br>")+
-
-"<br><br>Total: $"+
-
-cart.reduce((s,x)=>s+x.price,0).toFixed(2);
-
-}
-
+function addToCart(name,price){const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,qty:1});renderCart();openCart()}
+function changeQty(name,delta){const item=cart.find(x=>x.name===name);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.name!==name);renderCart()}
+function renderCart(){document.getElementById('bagCount').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cartTotal').textContent='$'+cart.reduce((s,x)=>s+x.price*x.qty,0).toFixed(2);const el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<div class="empty">Your bag is waiting for something lovely.</div>';return}el.innerHTML=cart.map(x=>'<div class="cart-item"><div><strong>'+x.name+'</strong><small>$'+x.price.toFixed(2)+' each</small><div class="quantity"><button onclick="changeQty(\''+x.name+'\',-1)">−</button><span>'+x.qty+'</span><button onclick="changeQty(\''+x.name+'\',1)">+</button><button class="remove" onclick="changeQty(\''+x.name+'\',-'+x.qty+')">Remove</button></div></div><strong>$'+(x.price*x.qty).toFixed(2)+'</strong></div>').join('')}
+function openCart(){document.getElementById('cartPanel').classList.add('open');document.getElementById('overlay').classList.add('open')}
+function closeCart(){document.getElementById('cartPanel').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
+function checkoutNotice(){alert('Thanks for exploring MUSE MARKET! Real checkout is not set up yet.')}
 </script>
-
-</body>
-
-</html>
+</body></html>
