@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>MUSE MARKET</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body {
+
+  margin: 0;
+
+  background: #faf8f4;
+
+  color: #332923;
+
+  font-family: Arial, sans-serif;
+
+}
+
+header {
+
+  padding: 25px;
+
+  text-align: center;
+
+  background: #e9dfd2;
+
+}
+
+h1 {
+
+  font-family: Georgia, serif;
+
+  letter-spacing: 5px;
+
+}
+
+nav {
+
+  padding: 18px;
+
+  text-align: center;
+
+}
+
+nav a {
+
+  margin: 12px;
+
+  color: #332923;
+
+  text-decoration: none;
+
+}
+
+.hero {
+
+  padding: 90px 20px;
+
+  text-align: center;
+
+  background: #d8c6b5;
+
+}
+
+.hero h2 {
+
+  font: 48px Georgia;
+
+}
+
+button {
+
+  padding: 12px 20px;
+
+  background: #332923;
+
+  color: white;
+
+  border: none;
+
+  cursor: pointer;
+
+}
+
+.products {
+
+  display: grid;
+
+  grid-template-columns: repeat(2,1fr);
+
+  gap: 20px;
+
+  padding: 25px;
+
+}
+
+.product {
+
+  background: #eee7de;
+
+  padding: 25px;
+
+  text-align: center;
+
+}
+
+.product img {
+
+  width: 100%;
+
+}
+
+footer {
+
+  background: #332923;
+
+  color: white;
+
+  padding: 35px;
+
+  text-align: center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>MUSE MARKET</h1>
+
+<p>EVERYDAY FINDS</p>
+
+</header>
+
+<nav>
+
+<a href="#">HOME</a>
+
+<a href="#shop">SHOP</a>
+
+<a href="#about">ABOUT</a>
+
+</nav>
+
+<section class="hero">
+
+<h2>Good finds.<br>Good feeling.</h2>
+
+<p>Discover your next everyday favorite.</p>
+
+<a href="#shop"><button>SHOP NOW</button></a>
+
+</section>
+
+<section id="shop">
+
+<h2 style="text-align:center">THE COLLECTION</h2>
+
+<div class="products">
+
+<div class="product">
+
+<h3>Everyday Tote</h3>
+
+<p>$18.00</p>
+
+<button onclick="add('Everyday Tote',18)">ADD TO BAG</button>
+
+</div>
+
+<div class="product">
+
+<h3>Cloud Lamp</h3>
+
+<p>$29.00</p>
+
+<button onclick="add('Cloud Lamp',29)">ADD TO BAG</button>
+
+</div>
+
+<div class="product">
+
+<h3>Travel Cup</h3>
+
+<p>$21.00</p>
+
+<button onclick="add('Travel Cup',21)">ADD TO BAG</button>
+
+</div>
+
+<div class="product">
+
+<h3>Trinket Tray</h3>
+
+<p>$12.00</p>
+
+<button onclick="add('Trinket Tray',12)">ADD TO BAG</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section style="text-align:center;padding:30px">
+
+<h2>YOUR BAG</h2>
+
+<div id="cart">Your bag is empty.</div>
+
+</section>
+
+<section id="about" style="text-align:center;padding:40px">
+
+<h2>ABOUT MUSE MARKET</h2>
+
+<p>Affordable everyday shopping. Discover something new.</p>
+
+</section>
+
+<footer>
+
+<h2>MUSE MARKET</h2>
+
+<p>Thank you for shopping with us.</p>
+
+</footer>
+
+<script>
+
+let cart=[];
+
+function add(name,price){
+
+cart.push({name,price});
+
+document.getElementById("cart").innerHTML=
+
+cart.map(x=>x.name+" — $"+x.price.toFixed(2)).join("<br>")+
+
+"<br><br>Total: $"+
+
+cart.reduce((s,x)=>s+x.price,0).toFixed(2);
+
+}
+
+</script>
+
+</body>
+
+</html>
